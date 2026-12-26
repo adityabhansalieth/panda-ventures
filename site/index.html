@@ -3,15 +3,31 @@
 <head>
 <meta charset="utf-8">
 <title>Panda Ventures</title>
-<meta name="claude:search" content="Landing page for Panda Ventures, a research-led technology investment firm. A 3D ribbon P in warm light comes apart into three layers, Intelligence, Execution and Coordination, as you scroll. Includes an interactive software agent with a spending limit, a regional view, where the firm is cautious, and a public risk ledger. Black and ivory venture capital website.">
-<meta name="description" content="Panda Ventures is a research-led technology investment firm that intends to invest in the infrastructure of an autonomous economy.">
+<meta name="description" content="Panda Ventures intends to invest in the infrastructure of an autonomous economy, where software decides, acts and pays.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panda Ventures">
+<meta property="og:description" content="Panda Ventures intends to invest in the infrastructure of an autonomous economy, where software decides, acts and pays.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Panda Ventures mark on a black ground">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Panda Ventures">
+<meta name="twitter:description" content="Panda Ventures intends to invest in the infrastructure of an autonomous economy, where software decides, acts and pays.">
+<meta name="twitter:image" content="assets/og.png">
 <script>/* decided before first paint, so nothing below moves later: js = scripts run, pinned = the scrolling 3D scene fits */
 (d=>{d.classList.add('js');try{window.__gl=!!document.createElement('canvas').getContext('webgl2')}catch(e){window.__gl=false}
-if(__gl&&innerHeight>=560&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('pinned')})(document.documentElement)</script>
+const low=(navigator.deviceMemory&&navigator.deviceMemory<4)||(navigator.connection&&navigator.connection.saveData);
+window.__want3d=!!window.__gl&&innerWidth>=760&&innerHeight>=560&&!low&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.__want3d)d.classList.add('pinned')})(document.documentElement)</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/mark-front.webp" as="image" type="image/webp">
 <link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="sections/hero/style.css">
@@ -28,17 +44,17 @@ if(__gl&&innerHeight>=560&&!matchMedia('(prefers-reduced-motion: reduce)').match
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#hero" aria-label="Panda Ventures, top of page"><img class="m" src="assets/mark.svg" alt="" width="36" height="34"><svg class="w" viewBox="0 0 532 151" aria-hidden="true"><path fill="currentColor" d="M-0 74V0H29.9Q39.7 0 46.7 3.1Q53.7 6.3 57.4 12.2Q61.2 18 61.2 26.2Q61.2 34.3 57.4 40.2Q53.7 46 46.7 49.2Q39.7 52.3 29.9 52.3H7L12.7 46.3V74ZM12.7 47.7 7 41.4H29.4Q38.8 41.4 43.6 37.4Q48.4 33.4 48.4 26.2Q48.4 18.9 43.6 14.9Q38.8 10.9 29.4 10.9H7L12.7 4.6ZM99.3 74 132.6 0H145.3L178.7 74H165.3L136.3 6.9H141.4L112.4 74ZM114.3 56.5 117.8 46.3H158.2L161.7 56.5ZM222.1 74V0H232.6L279.7 58H274.4V0H287.1V74H276.6L229.5 16H234.8V74ZM341.2 74V0H373.2Q385.1 0 394.2 4.6Q403.3 9.3 408.3 17.6Q413.4 25.9 413.4 37Q413.4 48.1 408.3 56.4Q403.3 64.7 394.2 69.4Q385.1 74 373.2 74ZM353.9 63H372.5Q381.1 63 387.4 59.8Q393.6 56.5 397.1 50.7Q400.6 44.8 400.6 37Q400.6 29.1 397.1 23.3Q393.6 17.5 387.4 14.2Q381.1 11 372.5 11H353.9ZM451.2 74 484.5 0H497.2L530.6 74H517.2L488.2 6.9H493.3L464.4 74ZM466.2 56.5 469.7 46.3H510.1L513.6 56.5Z"/><path fill="currentColor" opacity=".86" d="M13.8 150 1 121H5.2L17 147.9H14.6L26.5 121H30.4L17.6 150ZM73.3 150V121H93.7V124.4H77.2V146.6H94.2V150ZM76.9 136.9V133.6H91.9V136.9ZM139.6 150V121H142.8L162.1 145.1H160.4V121H164.3V150H161.1L141.8 125.9H143.5V150ZM217.4 150V124.4H207.4V121H231.3V124.4H221.3V150ZM286.3 150.3Q280.6 150.3 277.4 147.1Q274.1 143.8 274.1 137.5V121H278V137.4Q278 142.2 280.2 144.5Q282.4 146.8 286.4 146.8Q290.4 146.8 292.5 144.5Q294.7 142.2 294.7 137.4V121H298.5V137.5Q298.5 143.8 295.3 147.1Q292 150.3 286.3 150.3ZM345.7 150V121H356.9Q362.5 121 365.7 123.7Q368.9 126.3 368.9 131.1Q368.9 134.2 367.5 136.4Q366 138.7 363.3 139.9Q360.6 141.1 356.9 141.1H347.8L349.6 139.3V150ZM365.1 150 357.7 139.5H362L369.4 150ZM349.6 139.7 347.8 137.8H356.8Q360.8 137.8 362.9 136Q365 134.2 365 131.1Q365 127.9 362.9 126.1Q360.8 124.4 356.8 124.4H347.8L349.6 122.5ZM414.2 150V121H434.6V124.4H418.1V146.6H435.2V150ZM417.8 136.9V133.6H432.8V136.9ZM488.9 150.3Q485.5 150.3 482.5 149.3Q479.5 148.3 477.8 146.6L479.3 143.6Q480.9 145 483.5 146Q486.1 147 488.9 147Q491.4 147 493 146.4Q494.6 145.8 495.4 144.7Q496.1 143.7 496.1 142.4Q496.1 140.8 495.2 139.9Q494.2 139 492.7 138.4Q491.1 137.8 489.2 137.4Q487.3 137 485.4 136.4Q483.6 135.9 482 135Q480.4 134.1 479.5 132.7Q478.5 131.2 478.5 128.9Q478.5 126.7 479.7 124.8Q480.9 122.9 483.3 121.8Q485.8 120.7 489.5 120.7Q492.1 120.7 494.5 121.4Q497 122 498.8 123.3L497.5 126.4Q495.6 125.2 493.6 124.6Q491.5 124 489.5 124Q487.1 124 485.5 124.7Q483.9 125.3 483.1 126.4Q482.4 127.4 482.4 128.8Q482.4 130.3 483.3 131.3Q484.3 132.2 485.9 132.7Q487.4 133.3 489.3 133.7Q491.2 134.2 493.1 134.7Q495 135.2 496.5 136.1Q498.1 137 499 138.4Q500 139.9 500 142.1Q500 144.3 498.8 146.2Q497.6 148.1 495.1 149.2Q492.7 150.3 488.9 150.3Z"/></svg></a>
-<ul id="nav-links"><li><a href="#layers">Thesis</a></li><li><a href="#shifts">Why now</a></li><li><a href="#economy">Agent economy</a></li><li><a href="#regions">Regions</a></li><li><a href="#discipline">What we ask</a></li><li><a href="#research">Risks</a></li><li class="only"><a href="#contact">Get in touch</a></li></ul>
-<a class="btn" href="#contact">Get in touch</a>
+<ul id="nav-links"><li><a href="#layers">Thesis</a></li><li><a href="#shifts">Why now</a></li><li><a href="#economy">Agent economy</a></li><li><a href="#regions">Regions</a></li><li><a href="#discipline">What we ask</a></li><li><a href="#research">Risks</a></li><li class="only"><a href="#allocators">For allocators</a></li></ul>
+<a class="btn" href="#allocators">For allocators</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
 </div></header>
 <main id="main">
 <section data-js id="hero" aria-labelledby="hero-h">
   <div class="pin" data-host>
-    <div class="mark-slot"><img class="poster" src="assets/mark-front.webp" alt="" width="1600" height="1510"></div>
+    <div class="mark-slot"><img class="poster" src="assets/mark-front.webp" alt="" width="1600" height="1510" fetchpriority="high" decoding="async"></div>
     <div class="wrap copy">
       <h1 id="hero-h">Investing in the infrastructure of an autonomous economy</h1>
-      <div class="cta"><a class="btn" href="#layers">See the thesis</a><a class="btn ghost" href="#letter-founder">For founders</a><a class="btn ghost" href="#letter-allocator">For allocators</a></div>
+      <div class="cta"><a class="btn" href="#layers">See the thesis</a><a class="btn ghost" href="#letter-founder">For founders</a><a class="btn ghost" href="#allocators">For allocators</a></div>
     </div>
     <p class="inside">Where software decides, acts and pays.</p>
   </div>
@@ -117,10 +133,10 @@ if(__gl&&innerHeight>=560&&!matchMedia('(prefers-reduced-motion: reduce)').match
     </svg>
     <span class="sheet s1"></span><span class="sheet s2"></span><span class="sheet s3"></span><span class="sheet s4"></span>
     <ol class="rows">
-      <li><h3>AI finishes the task</h3></li>
-      <li><h3>Intelligence moves things</h3></li>
-      <li><h3>Money follows rules</h3></li>
-      <li><h3>Information has a price</h3></li>
+      <li><h3>AI finishes the task</h3><p>Newer systems can finish a task.</p></li>
+      <li><h3>Intelligence moves things</h3><p>Software is starting to move real things.</p></li>
+      <li><h3>Money follows rules</h3><p>Software needs payments it can make and check.</p></li>
+      <li><h3>Information has a price</h3><p>Reliable information is becoming something markets can price.</p></li>
     </ol>
     <div class="arrive">
       <svg class="tall" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -287,17 +303,26 @@ if(__gl&&innerHeight>=560&&!matchMedia('(prefers-reduced-motion: reduce)').match
       <h2 id="close-h"><span>Intelligence becomes productive.</span> <span>Execution becomes autonomous.</span> <span>Coordination becomes programmable.</span></h2>
       <div class="ways">
         <p>We intend to fund the foundations.</p>
-        <div class="cta"><a class="btn" href="#letter-founder">I am a founder</a><a class="btn ghost" href="#letter-allocator">I am an allocator</a></div>
+        <div class="cta"><a class="btn" href="#letter-founder">I am a founder</a><a class="btn ghost" href="#allocators">I am an allocator</a></div>
       </div>
     </div>
     </div>
+  </div>
+
+  <div class="alloc wrap" id="allocators">
+    <h3>For allocators</h3>
+    <p>We intend to fund infrastructure across Intelligence, Execution and Coordination.</p>
+    <p>The risks are named in the open.</p>
+    <p class="placeholder"><strong>Placeholder: team</strong> Names and biographies to be added.</p>
+    <p class="placeholder"><strong>Placeholder: advisors</strong> Names to be added.</p>
+    <p class="go"><a class="btn" href="#letter-allocator">Write as an allocator</a><a class="btn ghost" href="#research">Risks</a></p>
   </div>
 
   <div class="letter wrap" id="contact">
     <div class="intro">
       <h3>Start with the argument</h3>
       <p>Fill in the letter, copy it, and send it from your own email. Nothing is stored here.</p>
-      <p data-pending>The address will be added before launch.</p>
+      <p class="placeholder" data-pending><strong>Placeholder: contact address</strong> To be added.</p>
     </div>
     <div class="desk">
       <div class="tabs" role="tablist" aria-label="Who is writing">
@@ -331,13 +356,13 @@ if(__gl&&innerHeight>=560&&!matchMedia('(prefers-reduced-motion: reduce)').match
 
   <footer class="wrap foot">
     <img src="assets/lockup.svg" alt="Panda Ventures" width="1110" height="480" loading="lazy">
-    <nav aria-label="Footer"><a href="#layers">Thesis</a><a href="#shifts">Why now</a><a href="#economy">Agent economy</a><a href="#regions">Regions</a><a href="#discipline">What we ask</a><a href="#research">Risks</a></nav>
+    <nav aria-label="Footer"><a href="#layers">Thesis</a><a href="#shifts">Why now</a><a href="#economy">Agent economy</a><a href="#regions">Regions</a><a href="#discipline">What we ask</a><a href="#research">Risks</a><a href="#allocators">Allocators</a></nav>
     <p>This page sets out a working thesis, dated December 2026, which may change. It is for information only. It is not an offer to sell, or a solicitation to buy, an interest in any fund or security, and it is not investment, legal or tax advice. Statements about the future are intentions and expectations, not promises. Venture investment carries a risk of losing all the capital invested.</p>
   </footer>
 </section>
 </main>
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

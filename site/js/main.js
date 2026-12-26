@@ -1,9 +1,27 @@
-import { createStage } from './stage.js';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, doc = document.documentElement;
 let stage = null;
-if (window.__gl) try { stage = createStage({ reduced }); doc.classList.add('gl'); } catch (e) { /* the still images stay */ }
-if (!stage) { doc.classList.remove('pinned'); doc.classList.add('no-gl'); }
 const { gsap, ScrollTrigger } = window; if (gsap && ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+const land = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && performance.getEntriesByType('navigation')[0]?.type !== 'reload') to.scrollIntoView(); };
+land();
+
+const afterPaint = () => new Promise(resolve => {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if ('requestIdleCallback' in window) requestIdleCallback(() => resolve(), { timeout: 700 });
+    else setTimeout(resolve, 0);
+  }));
+});
+
+const mods = ['hero', 'layers', 'belief', 'shifts', 'economy', 'regions', 'discipline', 'research', 'close'];
+await Promise.all(mods.map(async id => { const el = document.getElementById(id); if (!el || !el.hasAttribute('data-js')) return;
+  try { (await import(`../sections/${id}/script.js`)).default(el, { gsap, ScrollTrigger, reduced, stage }); } catch (e) { console.error(id, e); } }));
+
+await afterPaint();
+if (window.__want3d) try {
+  const { createStage } = await import('./stage.js');
+  stage = createStage({ reduced });
+  doc.classList.add('gl');
+} catch (e) { /* the still images stay */ }
+if (!stage) { doc.classList.remove('pinned'); doc.classList.add('no-gl'); }
 
 // the canvas lives in whichever host is on screen
 if (stage) {
@@ -26,20 +44,23 @@ if (stage) {
   };
   const io = new IntersectionObserver(pick, { threshold: [0, .15, .3, .5, .7, .9, 1] });
   window.__stage = stage; window.__io = io;
+  document.querySelectorAll('[data-host]').forEach(h => io.observe(h));
+  // stage-aware scenes started before the canvas existed; give them the stage now
+  for (const id of ['hero', 'layers', 'regions', 'close']) {
+    const el = document.getElementById(id); if (!el) continue;
+    try { (await import(`../sections/${id}/script.js`)).default(el, { gsap, ScrollTrigger, reduced, stage, restage: true }); } catch (e) { console.error(id, e); }
+  }
+  dispatchEvent(new Event('scroll'));
 }
-const mods = ['hero', 'layers', 'belief', 'shifts', 'economy', 'regions', 'discipline', 'research', 'close'];
-await Promise.all(mods.map(async id => { const el = document.getElementById(id); if (!el || !el.hasAttribute('data-js')) return;
-  try { (await import(`../sections/${id}/script.js`)).default(el, { gsap, ScrollTrigger, reduced, stage }); } catch (e) { console.error(id, e); } }));
-if (stage) document.querySelectorAll('[data-host]').forEach(h => window.__io.observe(h));
 
 // a direct link lands on its section even if something above changed height while loading
-{ const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && performance.getEntriesByType('navigation')[0]?.type !== 'reload') to.scrollIntoView(); }
+land();
 
 // turning a phone: switch the scrolled scenes on or off, and keep the reader's place inside the one they are in
 { let spot = null, width = innerWidth; const all = [...document.querySelectorAll('main > section')];
   const note = () => { if (innerWidth !== width) return; spot = null; for (const s of all) { const b = s.getBoundingClientRect(), span = b.height - innerHeight; if (b.top <= 0 && b.bottom >= innerHeight && span > 0) spot = [s, -b.top / span]; } };
   addEventListener('scroll', note, { passive: true });
-  addEventListener('resize', () => { const turned = innerWidth !== width, want = !!stage && !reduced && innerHeight >= 560, was = doc.classList.contains('pinned');
+  addEventListener('resize', () => { const turned = innerWidth !== width, want = !!stage && !reduced && innerWidth >= 760 && innerHeight >= 560, was = doc.classList.contains('pinned');
     if (turned || !matchMedia('(pointer:coarse)').matches) doc.classList.toggle('pinned', want); // a phone's address bar must not flip it
     if (spot && (turned || was !== doc.classList.contains('pinned'))) { const [s, k] = spot, y = s.getBoundingClientRect().top + scrollY; scrollTo(0, y + (s.offsetHeight - innerHeight) * k); }
     width = innerWidth; dispatchEvent(new Event('scroll')); }); }
@@ -54,3 +75,4 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
 document.addEventListener('pointerdown', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) open(false); });
 nav.addEventListener('focusout', e => { if (nav.classList.contains('open') && e.relatedTarget && !nav.contains(e.relatedTarget)) open(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { open(false); btn.focus(); } });
+land();

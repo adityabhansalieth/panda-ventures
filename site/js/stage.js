@@ -62,7 +62,7 @@ export function createStage({ reduced = false } = {}) {
   function measure() {
     if (!host) return;
     W = host.clientWidth; H = canvas.parentElement === host ? canvas.clientHeight : host.clientHeight;
-    r.setPixelRatio(Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.6)); r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, W < 700 ? 1.25 : 1.5)); r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
     const c = canvas.getBoundingClientRect(), s = slot.getBoundingClientRect();
     // lens shift instead of moving the object, so the front view stays true to the logo anywhere on screen
     fit = { x: ((s.left + s.width / 2 - c.left) / W) * 2 - 1, y: 1 - ((s.top + s.height / 2 - c.top) / H) * 2, k: Math.min(s.height / H, s.width / H * .94) };

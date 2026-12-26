@@ -13,5 +13,10 @@
   #hero h1{font-size:clamp(38px,11.4vw,58px);line-height:1}
   #hero .copy{gap:28px}
   #hero .cta{width:100%}#hero .cta .btn{flex:1 1 auto;padding:0 18px}
+  html:not(.pinned) #hero .pin{justify-content:flex-start;min-height:100svh}
+  html:not(.pinned) #hero .mark-slot{position:relative;top:auto;left:auto;width:78vw;height:34svh;min-height:160px;max-height:280px;margin:68px 0 4px 11vw}
+  html:not(.pinned) #hero .poster{position:absolute;inset:0;height:100%}
+  html:not(.pinned) #hero .copy{padding-bottom:16px}
+  html:not(.pinned) #hero .inside{padding-bottom:24px;font-size:clamp(28px,8vw,40px)}
 }
 @media(max-width:760px),(max-aspect-ratio:1){.pinned #hero .inside{left:0;right:0;margin-inline:auto;top:25svh;text-align:center;font-size:min(9vw,5.2svh);max-width:7em}}

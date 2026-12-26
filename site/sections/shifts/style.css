@@ -3,6 +3,7 @@
 #shifts .lede{margin-top:20px}
 #shifts .flow{position:relative;margin-top:clamp(56px,7vw,112px)}
 #shifts .rows h3{font-weight:440;font-size:clamp(32px,3.9vw,64px);line-height:1.04;letter-spacing:-.03em;color:#fff8ec}
+#shifts .rows p{margin-top:10px;max-width:28ch;font-size:16px;line-height:1.4;color:var(--ivory-2)}
 #shifts .now strong{display:block;font:460 clamp(64px,5.8vw,104px)/1 var(--display);letter-spacing:-.035em;color:#fff8ec}
 
 /* wide: four blades run right and close on one point */
