@@ -1,7 +1,9 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, doc = document.documentElement;
 let stage = null;
 const { gsap, ScrollTrigger } = window; if (gsap && ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-const land = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && performance.getEntriesByType('navigation')[0]?.type !== 'reload') to.scrollIntoView(); };
+// a direct link lands on its section, again if the page above it changed height, but never once the reader has taken over
+let moved = false; for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => { moved = true; }, { once: true, passive: true });
+const land = () => { if (moved) return; const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && performance.getEntriesByType('navigation')[0]?.type !== 'reload') to.scrollIntoView(); };
 land();
 
 const afterPaint = () => new Promise(resolve => {
@@ -15,12 +17,16 @@ const mods = ['hero', 'layers', 'belief', 'shifts', 'economy', 'regions', 'disci
 await Promise.all(mods.map(async id => { const el = document.getElementById(id); if (!el || !el.hasAttribute('data-js')) return;
   try { (await import(`../sections/${id}/script.js`)).default(el, { gsap, ScrollTrigger, reduced, stage }); } catch (e) { console.error(id, e); } }));
 
+land();
+
 await afterPaint();
 if (window.__want3d) try {
   const { createStage } = await import('./stage.js');
   stage = createStage({ reduced });
   doc.classList.add('gl');
 } catch (e) { /* the still images stay */ }
+const drawIn = doc.classList.contains('wait'); // false once the still image has been shown: then the 3D mark just takes its place
+doc.classList.remove('wait');
 if (!stage) { doc.classList.remove('pinned'); doc.classList.add('no-gl'); }
 
 // the canvas lives in whichever host is on screen
@@ -40,7 +46,7 @@ if (stage) {
     // each scene sets its own pose from the scroll position; after a jump it starts there instead of flying in
     dispatchEvent(new Event('scroll')); const sec = document.getElementById(at).getBoundingClientRect();
     if (at === 'hero' || sec.top < innerHeight * -.5) stage.snap();
-    if (at === 'hero' && scrollY < innerHeight * .5 && !best[1].dataset.drawn) { best[1].dataset.drawn = 1; stage.draw(); }
+    if (at === 'hero' && scrollY < innerHeight * .5 && !best[1].dataset.drawn) { best[1].dataset.drawn = 1; if (drawIn) stage.draw(); else stage.whole(); }
   };
   const io = new IntersectionObserver(pick, { threshold: [0, .15, .3, .5, .7, .9, 1] });
   window.__stage = stage; window.__io = io;
@@ -60,7 +66,7 @@ land();
 { let spot = null, width = innerWidth; const all = [...document.querySelectorAll('main > section')];
   const note = () => { if (innerWidth !== width) return; spot = null; for (const s of all) { const b = s.getBoundingClientRect(), span = b.height - innerHeight; if (b.top <= 0 && b.bottom >= innerHeight && span > 0) spot = [s, -b.top / span]; } };
   addEventListener('scroll', note, { passive: true });
-  addEventListener('resize', () => { const turned = innerWidth !== width, want = !!stage && !reduced && innerWidth >= 760 && innerHeight >= 560, was = doc.classList.contains('pinned');
+  addEventListener('resize', () => { const turned = innerWidth !== width, want = !!stage && !reduced && innerHeight >= 560, was = doc.classList.contains('pinned');
     if (turned || !matchMedia('(pointer:coarse)').matches) doc.classList.toggle('pinned', want); // a phone's address bar must not flip it
     if (spot && (turned || was !== doc.classList.contains('pinned'))) { const [s, k] = spot, y = s.getBoundingClientRect().top + scrollY; scrollTo(0, y + (s.offsetHeight - innerHeight) * k); }
     width = innerWidth; dispatchEvent(new Event('scroll')); }); }
@@ -75,4 +81,3 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
 document.addEventListener('pointerdown', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) open(false); });
 nav.addEventListener('focusout', e => { if (nav.classList.contains('open') && e.relatedTarget && !nav.contains(e.relatedTarget)) open(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { open(false); btn.focus(); } });
-land();

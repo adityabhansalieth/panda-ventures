@@ -29,8 +29,9 @@ const html=`<!DOCTYPE html>
 <script>/* decided before first paint, so nothing below moves later: js = scripts run, pinned = the scrolling 3D scene fits */
 (d=>{d.classList.add('js');try{window.__gl=!!document.createElement('canvas').getContext('webgl2')}catch(e){window.__gl=false}
 const low=(navigator.deviceMemory&&navigator.deviceMemory<4)||(navigator.connection&&navigator.connection.saveData);
-window.__want3d=!!window.__gl&&innerWidth>=760&&innerHeight>=560&&!low&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(window.__want3d)d.classList.add('pinned')})(document.documentElement)</script>
+window.__want3d=!!window.__gl&&!low&&!matchMedia('(prefers-reduced-motion: reduce)').matches; // phones too; weak or data-saving devices keep the still images
+if(window.__want3d){d.classList.add('wait');setTimeout(()=>d.classList.remove('wait'),3000);if(innerHeight>=560)d.classList.add('pinned')} // wait = hold the still image back so the 3D mark can draw itself in, for 3 s at most
+})(document.documentElement)</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -45,8 +46,8 @@ ${have.map(i=>`<link rel="stylesheet" href="sections/${i}/style.css">`).join('\n
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#hero" aria-label="Panda Ventures, top of page"><img class="m" src="assets/mark.svg" alt="" width="36" height="34">${word}</a>
-<ul id="nav-links"><li><a href="#layers">Thesis</a></li><li><a href="#shifts">Why now</a></li><li><a href="#economy">Agent economy</a></li><li><a href="#regions">Regions</a></li><li><a href="#discipline">What we ask</a></li><li><a href="#research">Risks</a></li><li class="only"><a href="#allocators">For allocators</a></li></ul>
-<a class="btn" href="#allocators">For allocators</a>
+<ul id="nav-links"><li><a href="#layers">Thesis</a></li><li><a href="#shifts">Why now</a></li><li><a href="#economy">Agent economy</a></li><li><a href="#regions">Regions</a></li><li><a href="#discipline">What we ask</a></li><li><a href="#research">Risks</a></li><li class="only"><a href="#contact">Get in touch</a></li></ul>
+<a class="btn" href="#contact">Get in touch</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
 </div></header>
 <main id="main">

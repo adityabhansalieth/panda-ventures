@@ -1,5 +1,5 @@
 .stage{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
-.poster{width:100%;height:100%;object-fit:contain;display:block}.gl .poster{visibility:hidden}
+.poster{width:100%;height:100%;object-fit:contain;display:block}.gl .poster,.wait .poster{visibility:hidden}
 .skip{position:fixed;left:16px;top:-80px;z-index:20;background:var(--ivory);color:var(--ink);padding:14px 20px;border-radius:999px}.skip:focus{top:16px}
 .nav{position:fixed;inset:0 0 auto;z-index:10;color:var(--ivory);transition:background-color .25s ease,color .25s ease}
 .nav .wrap{display:flex;align-items:center;gap:32px;height:72px}

@@ -49,7 +49,6 @@ export default function init(root, { stage, reduced, restage } = {}) {
   // links to a letter, here and in the hero, open the matching letter, then the link jumps as usual
   document.querySelectorAll('a[href="#letter-founder"],a[href="#letter-allocator"]').forEach(a => a.addEventListener('click', () => select(tabs[+a.hash.endsWith('allocator')])));
   select(tabs.find(t => '#' + panel(t).id === location.hash) || tabs[0]);
-  if (location.hash === '#letter-founder' || location.hash === '#letter-allocator') panel(tab).scrollIntoView();
 
   root.querySelectorAll('form').forEach(f => { f.addEventListener('submit', e => e.preventDefault());
     f.addEventListener('input', e => { grow(e.target); refresh(); });

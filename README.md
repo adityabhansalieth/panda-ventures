@@ -51,7 +51,7 @@ Colours, fonts and spacing are in `site/css/base.css`.
 
 **Contact address:** set `CONTACT` at the top of `site/sections/close/script.js`. Until then the page marks the address as a placeholder.
 
-**Placeholders the founders must fill:** team names and biographies, advisors, and the contact address. Do not invent them.
+**Still needed from the founders:** the contact address, and team and advisor names and biographies for the "For allocators" section in `site/sections/close/section.html`. Do not invent them.
 
 ## Rendering and checks
 

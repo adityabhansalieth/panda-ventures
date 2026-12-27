@@ -20,11 +20,9 @@
 
 @media(max-width:760px),(max-aspect-ratio:1){.pinned #close .re-form{--u:min(19.8vw,12svh);--mid:35.5svh}.pinned #close h2{left:calc(50% - 1.4*var(--u))}}
 
-#close .alloc{padding-block:clamp(56px,7vw,96px) 24px;scroll-margin-top:88px}
+#close .alloc{padding-block:clamp(56px,7vw,96px) 24px;scroll-margin-top:0}
 #close .alloc h3{font-size:clamp(34px,4vw,56px);line-height:1.04;letter-spacing:-.022em;font-weight:460}
 #close .alloc p{margin-top:16px;color:var(--ivory-2);max-width:42ch}
-#close .alloc .placeholder{padding:14px 16px;border:1px dashed var(--rule);max-width:42ch}
-#close .alloc .placeholder strong{display:block;margin-bottom:4px;color:var(--ivory);font-weight:560}
 #close .alloc .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;max-width:none}
 
 /* beat 2: the lower sheet of the P is the letter */

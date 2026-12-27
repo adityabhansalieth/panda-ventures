@@ -62,7 +62,7 @@ export function createStage({ reduced = false } = {}) {
   function measure() {
     if (!host) return;
     W = host.clientWidth; H = canvas.parentElement === host ? canvas.clientHeight : host.clientHeight;
-    r.setPixelRatio(Math.min(devicePixelRatio || 1, W < 700 ? 1.25 : 1.5)); r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, W < 700 ? 1.75 : 1.5)); r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
     const c = canvas.getBoundingClientRect(), s = slot.getBoundingClientRect();
     // lens shift instead of moving the object, so the front view stays true to the logo anywhere on screen
     fit = { x: ((s.left + s.width / 2 - c.left) / W) * 2 - 1, y: 1 - ((s.top + s.height / 2 - c.top) / H) * 2, k: Math.min(s.height / H, s.width / H * .94) };
@@ -105,6 +105,7 @@ export function createStage({ reduced = false } = {}) {
     pose_: name => { const { z, cx, cy, ...p } = POSES[name]; return p; }, slot: () => fit ? [fit.x, fit.y] : [0, 0], size: () => fit ? fit.k : 1,
     // pose that puts a point of the mark (its own units) at a place on screen (-1..1) at an absolute size (1 = as tall as the screen)
     frame({ at: [x, y], on: [sx, sy], size, ...rest }) { const f = fit || { x: 0, y: 0, k: 1 }; return { ...REST, ...rest, z: size / f.k, cx: x - (sx - f.x) * 5 * W / H / size, cy: y - (sy - f.y) * 5 / size }; },
+    whole() { drawP = 1; mark.draw(1); kick(); },
     draw() { if (reduced) { drawP = 1; return; } drawing = true; drawP = 0; t0 = performance.now(); mark.draw(0); kick(); },
     label(el, a) { labels.set(el, a); }, stop() { live = false; }, measure, renderOnce() { apply(performance.now()); },
   };
