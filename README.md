@@ -49,7 +49,9 @@ npm run build
 
 Colours, fonts and spacing are in `site/css/base.css`.
 
-**Contact address:** set `CONTACT` at the top of `site/sections/close/script.js`. Until then the page says the address will be added before launch.
+**Contact address:** set `CONTACT` at the top of `site/sections/close/script.js`. Until then the page marks the address as a placeholder.
+
+**Placeholders the founders must fill:** team names and biographies, advisors, and the contact address. Do not invent them.
 
 ## Rendering and checks
 

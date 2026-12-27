@@ -8,7 +8,7 @@
 #belief .say{display:block;padding:.04em var(--side) .06em;text-indent:-.045em;-webkit-text-stroke:.8px currentColor} /* the hairline stroke closes the seam where f meets t */
 #belief .mask{position:absolute;inset:0;overflow:hidden}
 #belief .mask .say{width:100%}
-#belief .unlit{color:#24221f}
+#belief .unlit{color:var(--ivory-3)}
 #belief .close{margin-top:clamp(40px,5vw,84px);font-size:clamp(19px,1.7vw,24px);line-height:1.4;color:var(--ivory-2)}
 
 /* phone: "People" hangs alone down the left edge, and "Software" then takes that same seat */
